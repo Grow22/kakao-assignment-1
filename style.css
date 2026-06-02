@@ -1,0 +1,292 @@
+/* 전역 초기화 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f5f3ff;
+  display: flex;
+  justify-content: center;
+  padding-top: 60px;
+  min-height: 100vh;
+}
+
+/* 메인 컨테이너 */
+.container {
+  width: 100%;
+  max-width: 500px;
+  padding: 0 20px;
+}
+
+h1 {
+  color: #672be0;
+  font-size: 32px;
+  margin-bottom: 24px;
+}
+
+/* 주간 네비게이션 */
+.week-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+#week-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.date-btn {
+  width: 36px;
+  height: 36px;
+  border: 2px solid #e0d6f6;
+  border-radius: 50%;
+  background-color: #fff;
+  color: #672be0;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.date-btn:hover {
+  background-color: #672be0;
+  color: #fff;
+  border-color: #672be0;
+}
+
+/* 주간 뷰 (날짜 가로 나열) */
+.week-view {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+
+.week-day {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+  border: 2px solid #e0d6f6;
+  border-radius: 10px;
+  background-color: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.week-day:hover {
+  border-color: #672be0;
+}
+
+/* 선택된 날짜 */
+.week-day.selected {
+  background-color: #672be0;
+  border-color: #672be0;
+  color: #fff;
+}
+
+.week-day.selected .day-name {
+  color: #e0d6f6;
+}
+
+.week-day.selected .day-number {
+  color: #fff;
+}
+
+.week-day.selected .day-count {
+  background-color: #fff;
+  color: #672be0;
+}
+
+/* 오늘 날짜 강조 */
+.week-day.today {
+  border-color: #672be0;
+  box-shadow: 0 0 0 2px #672be0;
+}
+
+/* 요일 이름 */
+.day-name {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 4px;
+}
+
+/* 날짜 숫자 */
+.day-number {
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+/* Todo 개수 뱃지 */
+.day-count {
+  font-size: 11px;
+  font-weight: 600;
+  background-color: #f0ebff;
+  color: #672be0;
+  border-radius: 10px;
+  padding: 2px 8px;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* 입력 영역 */
+.input-area {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#todo-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #e0d6f6;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#todo-input:focus {
+  border-color: #672be0;
+}
+
+#add-btn {
+  padding: 12px 20px;
+  background-color: #672be0;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#add-btn:hover {
+  background-color: #5a24c6;
+}
+
+/* 경고 메시지 */
+.warning {
+  color: #e04b4b;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* 필터 탭 */
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  border: 2px solid #e0d6f6;
+  border-radius: 20px;
+  background-color: #fff;
+  color: #888;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+/* 선택된 필터 탭 스타일 */
+.filter-btn.active {
+  background-color: #672be0;
+  color: #fff;
+  border-color: #672be0;
+}
+
+.filter-btn:hover {
+  border-color: #672be0;
+}
+
+/* Todo 목록 */
+#todo-list {
+  list-style: none;
+}
+
+/* 빈 상태 안내 메시지 */
+.empty-msg {
+  text-align: center;
+  color: #aaa;
+  font-size: 14px;
+  padding: 24px 0;
+}
+
+/* 개별 Todo 항목 */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background-color: #fff;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* Todo 텍스트 */
+.todo-text {
+  flex: 1;
+  font-size: 15px;
+  color: #333;
+}
+
+/* 완료된 Todo 텍스트에 취소선 */
+.todo-text.completed {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+/* 수정 입력창 */
+.edit-input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 2px solid #672be0;
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+}
+
+/* 액션 버튼 공통 */
+.btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.8;
+}
+
+.btn-complete {
+  background-color: #672be0;
+  color: #fff;
+}
+
+.btn-edit {
+  background-color: #f0ebff;
+  color: #672be0;
+}
+
+.btn-delete {
+  background-color: #fee;
+  color: #e04b4b;
+}

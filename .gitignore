@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# env files
+.env.local
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# DB
+*.db
+
+# Next.js
+.next/
+
+# OS
+.DS_Store
+Thumbs.db
